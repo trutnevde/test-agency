@@ -250,9 +250,9 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
 /* Обзор */
 .intro{display:block;padding:18px 0 34px}
 .intro h1{font-size:clamp(34px,4.24vw,49px);line-height:1.04;letter-spacing:-.056em;text-wrap:balance}
-.lead h2{font-weight:620;font-size:clamp(40px,4.35vw,50px);letter-spacing:-.055em;line-height:1.01;margin-top:24px}
+.lead h2{font-weight:620;font-size:clamp(40px,4.35vw,50px);letter-spacing:-.055em;line-height:1.01;margin:0}
 .lead p{max-width:58%;font-size:15px;line-height:1.37;margin:18px 0 23px;text-wrap:pretty}
-.console-art{right:-1%;width:44%;top:19%;height:auto;color:#493786}
+.console-art{right:-1%;width:44%;top:14%;height:auto;color:#493786}
 .coins,.faders{right:1%;width:29%;height:auto;bottom:1%;max-height:67%;color:#514480}
 .faders{color:#655548}
 .action.hero-request{width:100%;margin-top:14px;min-height:76px;border-radius:var(--radius);background:var(--purple);font-size:clamp(18px,2vw,22px);letter-spacing:-.03em}
@@ -287,9 +287,9 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
 @media(max-width:800px){
  .intro{padding:7px 4px 24px}
  .intro h1{font-size:clamp(27px,7.7vw,42px)}
- .lead h2{font-size:clamp(32px,8.35vw,43px);margin-top:16px}
+ .lead h2{font-size:clamp(32px,8.35vw,43px)}
  .lead p{font-size:14px;max-width:60%}
- .console-art{width:44%;top:18%;right:0}
+ .console-art{width:44%;top:12%;right:0}
  .side h2{max-width:69%;font-size:18px}
  .side .corner{top:12px;right:13px;padding:8px}
  .coins,.faders{max-height:min(calc(100% - 55px),105px);bottom:5px;right:2%}
@@ -298,7 +298,7 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
 @media(max-width:485px){
  .intro h1{font-size:7.7vw}
  .lead p{max-width:100%;font-size:14px;margin:18px 0}
- .console-art{width:39%;top:7%;right:0;max-height:160px}
+ .console-art{width:39%;top:4%;right:0;max-height:160px}
  .side .topic{font-size:14px}
  .side h2{font-size:16px}
  .side strong{margin:9px 0 4px}
@@ -367,25 +367,16 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
  .expanded .result-card{grid-column:span 2}
  .expanded .result-card:nth-child(-n+2){grid-column:span 3}
 }
-@media(min-width:981px){
- .expanded #client-list{grid-template-columns:repeat(10,minmax(0,1fr))}
- .expanded .identity{grid-column:span 2}
- .expanded .identity:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8),:nth-child(9),:nth-child(12),:nth-child(13),:nth-child(16)){grid-column:span 3}
-}
 @media(min-width:801px) and (max-width:980px){
  nav a{padding:10px 7px;font-size:13px}
  header{gap:8px}
  header .action{padding:13px;gap:7px;font-size:13px}
- .expanded .identity:nth-last-child(-n+2){grid-column:span 2}
- #client-list{--cols:4}
  .stories{padding:3px 20px}
  .stories h3{font-size:19px}
  #expertise .mic{margin:16px auto;width:56%}
 }
 @media(max-width:800px){
  .rail{--cols:2;--gap:10px}
- #client-list{--cols:3}
- .expanded .identity:last-child{grid-column:span 2}
  .turns output{font-size:13px;margin-right:3px}
  .turns button{width:38px;height:38px;font-size:19px}
  .press{grid-template-columns:1fr;gap:12px}
@@ -400,8 +391,6 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
 @media(max-width:600px){
  nav a{padding:10px 6px}
  .rail{--cols:1}
- #client-list{--cols:2}
- .expanded .identity:last-child{grid-column:span 1}
  #cases .sectionhead{gap:7px}
  .carousel .sectionhead{margin-bottom:13px}
  #gallery-title{max-width:195px}
@@ -449,27 +438,22 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
 @media(max-width:600px){#clients .id-7 .mark img{width:57px;height:57px}}
 
 /* Результаты */
-.show-more,.fold-clients{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 21px;border-radius:32px;font-size:15px;font-weight:570;background:var(--lav);transition:background .18s,color .18s}
+.show-more{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 21px;border-radius:32px;font-size:15px;font-weight:570;background:var(--lav);transition:background .18s,color .18s}
 .show-more svg{font-size:19px;transform:rotate(-90deg)}
-.show-more:hover,.fold-clients:hover{color:white;background:var(--purple)}
-#cases .show-more,.fold-clients{margin:18px auto 0}
+.show-more:hover{color:white;background:var(--purple)}
+#cases .show-more{margin:18px auto 0}
 #cases.expanded .show-more svg{transform:rotate(90deg)}
 #cases.expanded .show-more{color:white;background:var(--ink)}
 /* Клиенты */
-#clients:not(.expanded){display:grid;grid-template-columns:30% minmax(0,1fr);gap:14px}
-#clients:not(.expanded) #client-list{grid-template-rows:repeat(2,1fr);--rows:2;--cols:3}
-#clients:not(.expanded) .client-head{position:relative;background:var(--lav);border-radius:var(--radius);padding:24px 27px;display:flex;flex-direction:column;justify-content:space-between;align-items:start;gap:16px;isolation:isolate;overflow:hidden}
-#clients:not(.expanded) .sectionhead{display:contents}
-#clients:not(.expanded) h2{font-size:clamp(29px,3.2vw,37px);max-width:170px}
-#clients .cards{position:absolute;width:45%;right:0;top:33%;transform:rotate(8deg);z-index:-1}
+#clients{display:grid;grid-template-columns:30% minmax(0,1fr);gap:14px}
+#clients #client-list{grid-template-rows:repeat(2,1fr);--rows:2;--cols:3}
+#clients .client-head{position:relative;background:var(--lav);border-radius:var(--radius);padding:24px 27px;display:flex;flex-direction:column;justify-content:space-between;align-items:start;gap:16px;isolation:isolate;overflow:hidden}
+#clients .sectionhead{display:contents}
+#clients h2{font-size:clamp(29px,3.2vw,37px);max-width:170px}
+#clients .cards{position:absolute;width:51%;height:auto;right:4%;bottom:10%;transform:rotate(8deg);z-index:-1}
 #clients .turns{order:3;gap:8px}
-#clients .turns output{order:3;margin:0 0 0 5px;color:#534975;font-weight:520}
-#clients .show-more{color:#4a329f;background:none;gap:6px;padding:7px 0;margin:0;font-size:15px;justify-content:start}
-#clients .show-more:hover{text-decoration:underline;text-underline-offset:4px}
-#clients .show-more svg{font-size:16px}
-#clients:not(.expanded) .fold-clients,#clients.expanded .cards,#clients.expanded .show-more{display:none}
 #clients .identity{min-height:126px}
-#clients:not(.expanded) .identity{border-radius:24px}
+#clients .identity{border-radius:24px}
 #clients .id-12 .mark img{width:92%}
 /* Агентство */
 #why .sectionhead{margin-bottom:26px}
@@ -496,13 +480,12 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
 .assurance p{max-width:670px;color:#545160;margin-top:7px}
 .assurance .action{flex-shrink:0}
 @media(min-width:801px) and (max-width:1070px){
- #clients:not(.expanded) .client-head{padding:17px 20px;gap:4px}
+ #clients .client-head{padding:17px 20px;gap:4px}
  #clients .cards{position:static;width:102px;height:68px;align-self:center;transform:rotate(5deg)}
- #clients:not(.expanded) h2{font-size:29px;max-width:160px}
- #clients .show-more{font-size:14px}
+ #clients h2{font-size:29px;max-width:160px}
 }
 @media(min-width:801px) and (max-width:980px){
- #clients:not(.expanded){grid-template-columns:29% 1fr}
+ #clients{grid-template-columns:29% 1fr}
  #clients .identity{padding-inline:6px}
  #clients .icon .mark{gap:4px}
  #clients .icon b{font-size:14px}
@@ -516,13 +499,11 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
  .assurance{gap:24px}
 }
 @media(max-width:800px){
- #clients:not(.expanded){display:block}
- #clients:not(.expanded) .client-head{background:none;display:grid;grid-template-columns:1fr auto;align-items:center;padding:0;gap:8px 5px;border-radius:0;overflow:visible;margin-bottom:12px}
- #clients:not(.expanded) h2{font-size:29px;max-width:none}
- #clients .turns{grid-area:1/2}
- #clients .turns output{order:0}
- #clients .cards{right:12px;top:auto;bottom:-6px;width:78px;max-height:56px}
- #clients .show-more{grid-column:1;padding-block:10px}
+ #clients{display:block}
+ #clients .client-head{background:none;display:grid;grid-template-columns:minmax(0,1fr) clamp(55px,15vw,80px) auto;align-items:center;padding:0;gap:8px;border-radius:0;overflow:visible;margin-bottom:12px}
+ #clients h2{font-size:29px;max-width:none}
+ #clients .turns{grid-area:1/3}
+ #clients .cards{position:static;grid-area:1/2;width:100%;height:auto;max-height:56px}
  #clients .identity{min-height:114px;padding-inline:8px}
  .figures{display:grid;grid-template-columns:1fr 1fr;gap:22px 15px;margin-bottom:24px}
  .figures>div{font-size:14px}
@@ -537,13 +518,10 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
  .assurance .action{margin-top:16px}
 }
 @media(max-width:600px){
- #clients:not(.expanded) #client-list{--cols:2}
- #clients:not(.expanded) h2{max-width:150px}
- #clients .turns output{margin:0 2px 0 0}
- #clients .cards{right:16px;width:74px}
+ #clients #client-list{--cols:2}
+ #clients h2{max-width:none;text-wrap:balance}
  #clients .identity{min-height:105px}
  #clients .client-head .sectionhead{align-items:center}
- #clients.expanded h2{max-width:160px}
  .figures>div{font-size:13px}
  .figures b{font-size:clamp(28px,8.1vw,36px)}
  .charter{padding:20px}
@@ -559,7 +537,7 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
  .assurance .action{font-size:13px;gap:8px}
 }
 @media(max-width:360px){
- #clients:not(.expanded) h2{font-size:25px}
+ #clients h2{font-size:25px}
  .charter{padding:16px}
  .platform-list span{font-size:11px}
  .standards h3{font-size:16px}
@@ -574,7 +552,6 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
 .case-top{height:51px;margin-bottom:21px}
 .case-brand{max-width:62%;min-width:0;font-size:25px;line-height:1;font-weight:700;letter-spacing:-.05em}
 .case-brand img{display:block;width:143px;max-width:100%;height:43px;object-fit:contain;object-position:left center}
-.case-date{font-size:13px;font-weight:500;line-height:1.2;color:var(--muted);white-space:nowrap}
 .result-card h3{margin:0 0 23px;font-size:clamp(16px,1.58vw,18px);font-weight:535;line-height:1.22;letter-spacing:-.025em;text-wrap:pretty}
 .result-card strong{display:block;margin-bottom:5px;font-weight:650;font-size:clamp(36px,4vw,47px);letter-spacing:-.055em;line-height:1.03}
 .result-card p{border-top:1px solid var(--edge);margin-top:auto;color:var(--muted);padding-top:13px;font-size:14px;line-height:1.25}
@@ -599,7 +576,6 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
 .result-card[data-theme=stone] .case-brand{font-size:17px;letter-spacing:.04em}
 @media(min-width:801px) and (max-width:980px),(min-width:601px) and (max-width:675px){
  .result-card{padding:18px}
- .case-date{font-size:12px}
  .case-top{margin-bottom:15px}
  .result-card p{font-size:13px}
  .result-card b{font-size:15px}

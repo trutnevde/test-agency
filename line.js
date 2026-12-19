@@ -136,12 +136,10 @@ document.querySelectorAll('.carousel').forEach(section=>{
  const rail=section.querySelector('.rail')
  const status=section.querySelector('output')
  const toggle=section.querySelector('.show-more')
- const label=toggle.querySelector('span')
  const title=section.querySelector('h2')
  const [back,next]=section.querySelectorAll('.turns button')
  const count=rail.children.length
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- const expandLabel=label.textContent
  const metrics=()=>{
   const style=getComputedStyle(rail)
   const rows=Number(style.getPropertyValue('--rows'))||1
@@ -171,6 +169,9 @@ document.querySelectorAll('.carousel').forEach(section=>{
   e.preventDefault()
   advance(e.key==='ArrowRight'?1:-1)
  })
+ if(!toggle)return
+ const label=toggle.querySelector('span')
+ const expandLabel=label.textContent
  rail.addEventListener('scroll',redraw,{passive:true})
  new ResizeObserver(redraw).observe(rail)
  redraw()
@@ -178,7 +179,7 @@ document.querySelectorAll('.carousel').forEach(section=>{
   if(open)position=metrics().first
   section.classList.toggle('expanded',open)
   toggle.setAttribute('aria-expanded',String(open))
-  label.textContent=open?(section.id==='cases'?'Свернуть кейсы':'Свернуть клиентов'):expandLabel
+  label.textContent=open?'Свернуть кейсы':expandLabel
   rail.tabIndex=open?-1:0
   if(!open){
    rail.scrollLeft=position*metrics().stride
@@ -188,5 +189,5 @@ document.querySelectorAll('.carousel').forEach(section=>{
   section.scrollIntoView({block:'start',behavior:'instant'})
  }
  toggle.onclick=()=>expand(!section.classList.contains('expanded'))
- section.querySelectorAll('.collapse-gallery,.fold-clients').forEach(button=>button.onclick=()=>expand(false))
+ section.querySelector('.collapse-gallery').onclick=()=>expand(false)
 })
