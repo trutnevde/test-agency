@@ -7,6 +7,7 @@ function explain(){
   free:'За два рабочих дня проверим кампании и подготовим рекомендации.',
   launch:'Обсудим задачу, регионы и план запуска.',
   plan:'Обсудим задачи и предложим условия ведения рекламы.',
+  analytics:'Обсудим, как связать данные Директа и Метрики с продажами в вашей CRM.',
   personal:'Уточним ваши задачи и подготовим персональное предложение.'
  }
  $('#info').textContent=tips[need.value]
@@ -27,6 +28,7 @@ $('#request').onsubmit=e=>{
   free:'Хочу заказать бесплатный аудит рекламы.',
   launch:'Хочу запустить рекламу с нуля.',
   plan:'Хочу оставить заявку на ведение рекламы.',
+  analytics:'Хочу настроить сквозную аналитику.',
   personal:'Хочу получить персональное предложение.'
  }[need.value]
  const region=$('#region').value.trim(),subject=$('#subject').value.trim()
@@ -142,8 +144,22 @@ document.querySelectorAll('dialog').forEach(el=>el.onclick=e=>{
   toggle.setAttribute('aria-expanded', String(open))
   toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню')
  }
+ const targets = [...header.querySelectorAll('nav a[href^="#"]')].map(link => ({
+  link, section: document.getElementById(link.hash === '#why' ? 'approach' : link.hash.slice(1))
+ }))
+ let current
  function syncBar() {
+  const edge = header.getBoundingClientRect().bottom + 48
+  const onLastScreen = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+  let next = null
+  for (const {link, section} of targets) {
+   if (section.getBoundingClientRect().top <= edge || onLastScreen) next = link
+  }
   header.classList.toggle('is-scrolled', window.scrollY > 6)
+  if (next === current) return
+  current?.removeAttribute('aria-current')
+  current = next
+  current?.setAttribute('aria-current', 'location')
  }
  toggle.addEventListener('click', () => setMenu(!isOpen()))
  document.addEventListener('click', e => {
@@ -161,6 +177,7 @@ document.querySelectorAll('dialog').forEach(el=>el.onclick=e=>{
  mobile.addEventListener('change', () => setMenu(false))
  window.addEventListener('scroll', syncBar, {passive: true})
  window.addEventListener('pageshow', syncBar)
+ window.addEventListener('resize', syncBar)
  syncBar()
  header.classList.add('is-ready')
 })()
