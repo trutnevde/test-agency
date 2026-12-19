@@ -484,7 +484,9 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
 .standards p,.assurance p{font-size:15px;line-height:1.45;margin-top:10px;text-wrap:pretty}
 .platform-list{display:flex;align-items:stretch;justify-content:space-between;border-top:1px solid #453d3029;padding:18px 5% 0 0;gap:14px}
 .platform-list>*{display:flex;flex-direction:column;align-items:start;justify-content:space-between;gap:8px}
-.platform-list img{height:25px;max-width:145px;object-fit:contain;object-position:left center}
+.platform-list>div{min-width:0}
+.platform-list picture{display:block;max-width:100%}
+.platform-list img{display:block;height:26px;max-width:100%;object-fit:contain;object-position:left center}
 .platform-list a img{height:24px}
 .platform-list span{display:inline-flex;align-items:center;color:#514e49;font-size:13px;font-weight:500;gap:6px}
 .platform-list a:hover span{text-decoration:underline;text-underline-offset:3px}
@@ -548,10 +550,10 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
  .standards h3{font-size:clamp(17px,5.1vw,22px);min-height:76px}
  #why .certificate{width:26%;max-height:90px}
  .standards p,.assurance p{font-size:14px;clear:both}
- .platform-list{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px}
+ .platform-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
  .platform-list a{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px}
  .platform-list a img{height:20px;max-width:35%}
- .platform-list img{height:20px;width:100%;max-width:126px}
+ .platform-list img{height:22px;width:100%;max-width:126px}
  .platform-list span{font-size:12px;gap:4px}
  .platform-list svg{font-size:13px}
  .assurance .action{font-size:13px;gap:8px}
