@@ -5,17 +5,18 @@
 <title>IIG agency — привлекаем клиентов через Яндекс Директ</title>
 <meta name="description" content="Настраиваем и ведём контекстную рекламу. Считаем стоимость обращений и продаж.">
 <link rel="stylesheet" href="style.css"><script src="line.js" defer></script></head>
-<body>
+<body id="home">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
 <symbol id="out" viewBox="0 0 24 24"><path d="M3 21 21 3M5 3h16v16" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="tel" viewBox="0 0 24 24"><path fill="currentColor" d="M5 2C2 2 1 4 2 8c2 7 8 13 15 14 3 1 5-1 5-4v-1c0-1-5-3-6-3l-2 2c-2-1-5-4-6-6l2-2c0-1-2-6-3-6Z"/></symbol>
 </svg>
 
-<header id="home">
+<header class="site-header">
 <a class="logo" href="#home" aria-label="IIG Agency"><svg viewBox="0 0 100 48" fill="currentColor"><path d="M0 1h16v46H0zm20 0h16v46H20zM95 17H77C74 9 57 10 57 24c0 15 19 15 21 6H68V20h28v27H85l-1-5C71 55 39 47 39 24 39-5 89-9 95 17"/></svg>agency</a>
 
-<nav aria-label="Разделы"><a href="#approach">Как работаем</a><a href="#cases">Кейсы</a><a href="#clients">Клиенты</a><a href="#expertise">Публикации</a></nav>
-<button type="button" class="action" data-brief="audit" aria-haspopup="dialog">Отправить заявку <svg aria-hidden="true"><use href="#out"/></svg></button>
+<button type="button" class="nav-toggle" aria-label="Открыть меню" aria-controls="site-nav" aria-expanded="false"></button>
+<nav id="site-nav" aria-label="Разделы"><a href="#approach">Как работаем</a><a href="#cases">Кейсы</a><a href="#clients">Клиенты</a><a href="#expertise">Публикации</a></nav>
+<button type="button" class="action" data-brief="audit" aria-haspopup="dialog">Обсудить проект <svg aria-hidden="true"><use href="#out"/></svg></button>
 </header>
 <main>
 <section aria-labelledby="headline">
@@ -152,9 +153,9 @@
 <div class="sectionhead"><h2>Как ведём рекламу</h2></div>
 <div class="control-grid" id="control">
 <ol class="routine">
-<li>Подбираем запросы и пишем объявления</li>
-<li>Отключаем площадки без заявок</li>
-<li>Сверяем заявки с оплатами в CRM</li>
+<li><div><h3>Считаем допустимую цену заявки</h3><p>Учитываем маржу с продажи и долю заявок, которые доходят до оплаты</p></div></li>
+<li><div><h3>Запускаем тесты по сегментам</h3><p>Для каждой аудитории сравниваем предложения по стоимости целевой заявки</p></div></li>
+<li><div><h3>Перераспределяем бюджет</h3><p>По оплатам в CRM определяем, какие кампании окупаются, и увеличиваем их бюджет</p></div></li>
 </ol>
 <article class="story lavender performance" id="bids" aria-label="Суммарно по 20 рекламным кабинетам, ноябрь 2026 года по сравнению с октябрём">
 <h3>За месяц в Директе</h3>
@@ -196,7 +197,7 @@
 </div></article>
 </section>
 <section id="cases" class="carousel" aria-labelledby="gallery-title">
- <div class="sectionhead"><h2 id="gallery-title" tabindex="-1">Результаты проектов</h2><button type="button" class="collapse-gallery" aria-controls="outcomes" aria-expanded="true" aria-label="Свернуть результаты">Свернуть ↑</button><div class="turns"><output aria-live="polite"></output><button type="button" aria-controls="outcomes" aria-label="Предыдущие результаты"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" aria-controls="outcomes" aria-label="Следующие результаты"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div></div>
+ <div class="sectionhead"><h2 id="gallery-title" tabindex="-1">Результаты проектов</h2><button type="button" class="collapse-gallery" aria-controls="outcomes" aria-expanded="true" aria-label="Свернуть результаты">Свернуть ↑</button><div class="turns"><button type="button" aria-controls="outcomes" aria-label="Предыдущие результаты"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" aria-controls="outcomes" aria-label="Следующие результаты"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div></div>
  <div id="outcomes" role="group" aria-labelledby="gallery-title" tabindex="0" class="rail"><article class="result-card" data-theme="store">
     <div class="case-top"><div class="case-brand"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTkyLjkyNjIgMzcuMTUyNCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgbWVldCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgd2lkdGg9IjE5Mi45MjYyMDAwMDAwMDAwMiIgaGVpZ2h0PSIzNy4xNTI0Ij48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMTIuNDYgMjkuNDJMMTYuMjkgMjkuNDJMMTYuMjkgNy4zOUwxMC43MSA3LjM5QzUuMTAgNy4zOSAyLjE2IDEwLjI3IDIuMTYgMTQuNTJDMi4xNiAxNy45MSAzLjc3IDE5LjkxIDYuNjYgMjEuOTdMMS42NSAyOS40Mkw1LjgwIDI5LjQyTDExLjM4IDIxLjA4TDkuNDUgMTkuNzhDNy4xMCAxOC4yMCA1Ljk2IDE2Ljk2IDUuOTYgMTQuMzBDNS45NiAxMS45NSA3LjYxIDEwLjM3IDEwLjc1IDEwLjM3TDEyLjQ2IDEwLjM3Wk04Ni40MSAyOS43M0M4OC4xNiAyOS43MyA4OS4zOSAyOS40MiA5MC4zMSAyOC43NUw5MC4zMSAyNS42OEM4OS4zNiAyNi4zNCA4OC4yMiAyNi43NSA4Ni42NCAyNi43NUM4My45NCAyNi43NSA4Mi44MyAyNC42NiA4Mi44MyAyMS4zN0M4Mi44MyAxNy45MSA4NC4yMCAxNi4xNCA4Ni42NyAxNi4xNEM4OC4xMyAxNi4xNCA4OS41NSAxNi42NCA5MC4zMSAxNy4xMkw5MC4zMSAxMy45MkM4OS41MiAxMy40NyA4OC4xMyAxMy4xNiA4Ni4yNiAxMy4xNkM4MS40NCAxMy4xNiA3OC45MyAxNi42MSA3OC45MyAyMS40NkM3OC45MyAyNi43OSA4MS4zNyAyOS43MyA4Ni40MSAyOS43M1pNNjIuODMgMjguMzRMNjIuODMgMjUuMjZDNjEuNjYgMjYuMDYgNTkuNjkgMjYuNzUgNTcuODUgMjYuNzVDNTUuMDkgMjYuNzUgNTQuMDUgMjUuNDYgNTMuODkgMjIuNzlMNjIuOTkgMjIuNzlMNjIuOTkgMjAuODBDNjIuOTkgMTUuMjUgNjAuNTUgMTMuMTYgNTYuNzcgMTMuMTZDNTIuMTggMTMuMTYgNDkuOTkgMTYuNjcgNDkuOTkgMjEuNDlDNDkuOTkgMjcuMDQgNTIuNzIgMjkuNzMgNTcuNTQgMjkuNzNDNTkuOTQgMjkuNzMgNjEuNzIgMjkuMTAgNjIuODMgMjguMzRaTTc0Ljg4IDI5LjQyTDc5LjE1IDI5LjQyTDczLjEwIDIwLjk1TDc4LjQzIDEzLjQ3TDc0LjYyIDEzLjQ3TDY5LjMwIDIwLjk1TDY5LjMwIDEzLjQ3TDY1LjUyIDEzLjQ3TDY1LjUyIDI5LjQyTDY5LjMwIDI5LjQyTDY5LjMwIDIxLjcxWk00OS4wNyAyNi40NEw0Ny4zOSAyNi40NEw0Ny4zOSAxMy40N0wzNi4zOSAxMy40N0wzNi4zOSAxNC44NEMzNi4zOSAxOC43MyAzNi4xNCAyMy43NyAzNC44MSAyNi40NEwzMy42MyAyNi40NEwzMy42MyAzMy4wNkwzNy4xMiAzMy4wNkwzNy4xMiAyOS40Mkw0NS41OCAyOS40Mkw0NS41OCAzMy4wNkw0OS4wNyAzMy4wNlpNMjguMjggMTMuNDdMMjguMjggMTkuNzhMMjMuMjQgMTkuNzhMMjMuMjQgMTMuNDdMMTkuNDYgMTMuNDdMMTkuNDYgMjkuNDJMMjMuMjQgMjkuNDJMMjMuMjQgMjIuNzZMMjguMjggMjIuNzZMMjguMjggMjkuNDJMMzIuMDUgMjkuNDJMMzIuMDUgMTMuNDdaTTU2LjcxIDE2LjE0QzU4LjU4IDE2LjE0IDU5LjE1IDE3LjY5IDU5LjE1IDE5LjY5TDU5LjE1IDIwLjAwTDUzLjg5IDIwLjAwQzUzLjk5IDE3LjQ3IDU0LjkwIDE2LjE0IDU2LjcxIDE2LjE0Wk00My42MiAyNi40NEwzOC4yOSAyNi40NEMzOS4zNCAyNC4wMyAzOS42MyAxOS42OSAzOS42MyAxNi45M0wzOS42MyAxNi40NUw0My42MiAxNi40NVpNMTAxLjM0IDM0LjAxTDEwMS4zNCAyOS40MkwxMTIuNTcgMjkuNDJMMTEyLjU3IDM0LjAxTDExNi4xNSAzNC4wMUwxMTYuMTUgMjYuNDRMMTE0LjA5IDI2LjQ0TDExNC4wOSA3LjM5TDEwMS4xNSA3LjM5TDEwMC44NCAxNi40NUMxMDAuNjggMjEuNjggMTAwLjI3IDI0Ljc2IDk5LjI1IDI2LjQ0TDk3Ljc2IDI2LjQ0TDk3Ljc2IDM0LjAxWk0xMDQuNDUgMTYuOTZMMTA0LjY3IDEwLjM3TDExMC4yNSAxMC4zN0wxMTAuMjUgMjYuNDRMMTAzLjEyIDI2LjQ0QzEwMy43OSAyNC45MiAxMDQuMjkgMjIuMTkgMTA0LjQ1IDE2Ljk2Wk0xMTguNjggMTMuNDdMMTE4LjY4IDI5LjQyTDEyMi4wNCAyOS40MkwxMjcuODEgMTkuNTZMMTI3LjgxIDI5LjQyTDEzMS40NiAyOS40MkwxMzEuNDYgMTMuNDdMMTI4LjEwIDEzLjQ3TDEyMi4zMyAyMy4zM0wxMjIuMzMgMTMuNDdaTTEzOC4xMiAxMy40N0wxMzQuNjMgMTMuNDdMMTM0LjYzIDM0LjAxTDEzOC40MCAzNC4wMUwxMzguNDAgMjcuNTVDMTM5LjM1IDI4Ljk3IDE0MC43NSAyOS43MyAxNDIuMzYgMjkuNzNDMTQ2LjA0IDI5LjczIDE0OC41OCAyNi43OSAxNDguNTggMjEuNDNDMTQ4LjU4IDE2LjEwIDE0Ni4xMSAxMy4xNiAxNDIuNTUgMTMuMTZDMTQwLjc4IDEzLjE2IDEzOS4zMiAxMy45OCAxMzguMzEgMTUuNTNaTTE0MS40MSAyNi43NUMxMzkuNDIgMjYuNzUgMTM4LjQwIDI1LjE0IDEzOC40MCAyMS40NkMxMzguNDAgMTcuNzUgMTM5LjQ4IDE2LjE0IDE0MS42MCAxNi4xNEMxNDMuNjYgMTYuMTQgMTQ0LjY4IDE3Ljc1IDE0NC42OCAyMS40M0MxNDQuNjggMjUuMTQgMTQzLjYwIDI2Ljc1IDE0MS40MSAyNi43NVpNMTYzLjMyIDI4LjM0TDE2My4zMiAyNS4yNkMxNjIuMTUgMjYuMDYgMTYwLjE4IDI2Ljc1IDE1OC4zNCAyNi43NUMxNTUuNTggMjYuNzUgMTU0LjU0IDI1LjQ2IDE1NC4zOCAyMi43OUwxNjMuNDggMjIuNzlMMTYzLjQ4IDIwLjgwQzE2My40OCAxNS4yNSAxNjEuMDQgMTMuMTYgMTU3LjI2IDEzLjE2QzE1Mi42NyAxMy4xNiAxNTAuNDggMTYuNjcgMTUwLjQ4IDIxLjQ5QzE1MC40OCAyNy4wNCAxNTMuMjEgMjkuNzMgMTU4LjAyIDI5LjczQzE2MC40MyAyOS43MyAxNjIuMjEgMjkuMTAgMTYzLjMyIDI4LjM0Wk0xNTcuMjAgMTYuMTRDMTU5LjA3IDE2LjE0IDE1OS42NCAxNy42OSAxNTkuNjQgMTkuNjlMMTU5LjY0IDIwLjAwTDE1NC4zOCAyMC4wMEMxNTQuNDcgMTcuNDcgMTU1LjM5IDE2LjE0IDE1Ny4yMCAxNi4xNFpNMTc1LjM2IDI5LjQyTDE3OS42NCAyOS40MkwxNzMuNTkgMjAuOTVMMTc4LjkxIDEzLjQ3TDE3NS4xMSAxMy40N0wxNjkuNzkgMjAuOTVMMTY5Ljc5IDEzLjQ3TDE2Ni4wMSAxMy40N0wxNjYuMDEgMjkuNDJMMTY5Ljc5IDI5LjQyTDE2OS43OSAyMS43MVpNMTkyLjI5IDE2LjQ1TDE5Mi4yOSAxMy40N0wxNzkuNjQgMTMuNDdMMTc5LjY0IDE2LjQ1TDE4NC4wOCAxNi40NUwxODQuMDggMjkuNDJMMTg3Ljg1IDI5LjQyTDE4Ny44NSAxNi40NVoiLz48L3N2Zz4=" alt="Яндекс Директ"></div></div>
     <h3><strong>1,45 млн ₽</strong>76 покупок в интернет-магазине</h3>
@@ -360,7 +361,7 @@
  <div class="sectionhead"><h2 id="press-title">Публикации и выступления</h2></div>
  <div class="press">
  <a class="meetup" href="https://event.elama.ru/moscow_0909" target="_blank" rel="noopener noreferrer">
- <div class="press-meta">Митап eLama · Москва</div>
+ <div class="press-meta">Митап eLama в Москве</div>
  <svg class="art mic" aria-hidden="true" viewBox="0 0 214 245" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="miclin" width="3.3" height="3.3" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0V3.3" stroke="currentColor" stroke-width="1.25"/></pattern><pattern id="micfine" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path d="M0 0V2.4" stroke="currentColor" stroke-width="1.25"/></pattern></defs>
  <ellipse cx="106" cy="214" rx="61" ry="17" fill="url(#micfine)"/>
  <path d="M45 207q6-23 61-23t61 23v6c0 20-122 20-122 0Z" fill="#faf8ff"/>
@@ -385,10 +386,10 @@
  <h3>За что бизнес платит агентству?</h3>
  <div class="speaker"><img loading="lazy" src="team-ksenia.jpg" alt=""><span><b>Ксения Митрофанова</b>Руководитель IIG</span></div>
  <span class="read">Программа встречи <svg aria-hidden="true"><use href="#out"/></svg></span></a>
- <div class="stories"><a href="https://elama.ru/blog/179-mln-pokazov-i-1193-celevyh-deystviya-kak-prodvigali-mezhdunarodnyy-festival-molodezhi-v-telegram-ads/" target="_blank" rel="noopener noreferrer"><div class="press-meta">Кейс · eLama</div><h3>Фестиваль молодёжи в Telegram Ads — 1 193 действия по 1 575 ₽</h3><i><svg aria-hidden="true"><use href="#out"/></svg></i></a>
-<a href="https://elama.ru/blog/kak-prodvigat-avto-na-rossiyskom-rynke-vozmozhnosti-sposoby-keysy/" target="_blank" rel="noopener noreferrer"><div class="press-meta">Вебинар · eLama</div><h3>Как продвигать автомобили в России</h3><i><svg aria-hidden="true"><use href="#out"/></svg></i></a>
-<a href="https://elama.ru/blog/samye-deshevye-lidy-i-konversiya-v-sdelku-v-2-raza-vyshe-chem-s-drugih-kanalov/" target="_blank" rel="noopener noreferrer"><div class="press-meta">Интервью · eLama</div><h3>Где автодилеры получают самые дешёвые заявки</h3><i><svg aria-hidden="true"><use href="#out"/></svg></i></a>
-<a href="https://elama.ru/blog/keys-kak-snizit-stoimost-lida-na-54-v-nishe-skrytyh-dverey/" target="_blank" rel="noopener noreferrer"><div class="press-meta">Кейс · eLama</div><h3>Как снизили цену заявки на 54% в нише дверей</h3><i><svg aria-hidden="true"><use href="#out"/></svg></i></a></div>
+ <div class="stories"><a href="https://elama.ru/blog/179-mln-pokazov-i-1193-celevyh-deystviya-kak-prodvigali-mezhdunarodnyy-festival-molodezhi-v-telegram-ads/" target="_blank" rel="noopener noreferrer"><div class="press-meta">Кейс eLama</div><h3>Фестиваль молодёжи в Telegram Ads — 1 193 действия по 1 575 ₽</h3><i><svg aria-hidden="true"><use href="#out"/></svg></i></a>
+<a href="https://elama.ru/blog/kak-prodvigat-avto-na-rossiyskom-rynke-vozmozhnosti-sposoby-keysy/" target="_blank" rel="noopener noreferrer"><div class="press-meta">Вебинар eLama</div><h3>Как продвигать автомобили в России</h3><i><svg aria-hidden="true"><use href="#out"/></svg></i></a>
+<a href="https://elama.ru/blog/samye-deshevye-lidy-i-konversiya-v-sdelku-v-2-raza-vyshe-chem-s-drugih-kanalov/" target="_blank" rel="noopener noreferrer"><div class="press-meta">Интервью eLama</div><h3>Где автодилеры получают самые дешёвые заявки</h3><i><svg aria-hidden="true"><use href="#out"/></svg></i></a>
+<a href="https://elama.ru/blog/keys-kak-snizit-stoimost-lida-na-54-v-nishe-skrytyh-dverey/" target="_blank" rel="noopener noreferrer"><div class="press-meta">Кейс eLama</div><h3>Как снизили цену заявки на 54% в нише дверей</h3><i><svg aria-hidden="true"><use href="#out"/></svg></i></a></div>
  </div></section>
 <section id="team">
 <div class="sectionhead"><h2>Команда IIG</h2></div>

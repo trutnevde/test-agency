@@ -132,9 +132,41 @@ document.querySelectorAll('dialog').forEach(el=>el.onclick=e=>{
  if(e.target===el&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))el.close()
 })
 
+;(() => {
+ const header = document.querySelector('.site-header')
+ if (!header) return
+ const toggle = header.querySelector('.nav-toggle')
+ const mobile = window.matchMedia('(max-width: 800px)')
+ const isOpen = () => toggle.getAttribute('aria-expanded') === 'true'
+ function setMenu(open) {
+  toggle.setAttribute('aria-expanded', String(open))
+  toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню')
+ }
+ function syncBar() {
+  header.classList.toggle('is-scrolled', window.scrollY > 6)
+ }
+ toggle.addEventListener('click', () => setMenu(!isOpen()))
+ document.addEventListener('click', e => {
+  if (isOpen() && !toggle.contains(e.target)) setMenu(false)
+ })
+ document.addEventListener('focusin', e => {
+  if (isOpen() && !header.contains(e.target)) setMenu(false)
+ })
+ document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && isOpen()) {
+   setMenu(false)
+   toggle.focus()
+  }
+ })
+ mobile.addEventListener('change', () => setMenu(false))
+ window.addEventListener('scroll', syncBar, {passive: true})
+ window.addEventListener('pageshow', syncBar)
+ syncBar()
+ header.classList.add('is-ready')
+})()
+
 document.querySelectorAll('.carousel').forEach(section=>{
  const rail=section.querySelector('.rail')
- const status=section.querySelector('output')
  const toggle=section.querySelector('.show-more')
  const title=section.querySelector('h2')
  const [back,next]=section.querySelectorAll('.turns button')
@@ -147,16 +179,9 @@ document.querySelectorAll('.carousel').forEach(section=>{
   const stride=rail.firstElementChild.getBoundingClientRect().width+gap
   const first=Math.round(rail.scrollLeft/stride)
   const size=Math.round((rail.clientWidth+gap)/stride)
-  return {first,size,stride,rows,last:Math.ceil(count/rows)-size}
+  return {first,size,stride,last:Math.ceil(count/rows)-size}
  }
  let position=0
- function redraw(){
-  if(section.classList.contains('expanded'))return
-  const {first,size,rows}=metrics()
-  const last=Math.min(count,(first+size)*rows)
-  const range=(first*rows+1===last?'':(first*rows+1)+'–')+last+' / '+count
-  if(status.textContent!==range)status.textContent=range
- }
  function advance(dir){
   const {first,size,stride,last}=metrics()
   const target=dir>0?(first>=last?0:Math.min(last,(Math.floor(first/size)+1)*size)):(first<=0?last:Math.floor((first-1)/size)*size)
@@ -172,19 +197,13 @@ document.querySelectorAll('.carousel').forEach(section=>{
  if(!toggle)return
  const label=toggle.querySelector('span')
  const expandLabel=label.textContent
- rail.addEventListener('scroll',redraw,{passive:true})
- new ResizeObserver(redraw).observe(rail)
- redraw()
  function expand(open){
   if(open)position=metrics().first
   section.classList.toggle('expanded',open)
   toggle.setAttribute('aria-expanded',String(open))
   label.textContent=open?'Свернуть кейсы':expandLabel
   rail.tabIndex=open?-1:0
-  if(!open){
-   rail.scrollLeft=position*metrics().stride
-   redraw()
-  }
+  if(!open)rail.scrollLeft=position*metrics().stride
   title.focus({preventScroll:true})
   section.scrollIntoView({block:'start',behavior:'instant'})
  }

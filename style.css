@@ -321,7 +321,6 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
 .carousel .sectionhead{align-items:center;margin-bottom:18px}
 .turns,.turns button,.mark,.press-meta,.speaker{display:flex;align-items:center}
 .turns{gap:7px;flex-shrink:0}
-.turns output{margin-right:9px;color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
 .turns button,.stories i,.source-link{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:50%;background:white;font-size:21px;transition:background .2s,color .2s}
 .turns button:last-child svg{transform:rotate(180deg)}
 .turns button:hover,.source-link:hover,.stories a:hover i,.meetup:hover .read{color:#fff;background:var(--purple)}
@@ -379,7 +378,6 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
 }
 @media(max-width:800px){
  .rail{--cols:2;--gap:10px}
- .turns output{font-size:13px;margin-right:3px}
  .turns button{width:38px;height:38px;font-size:19px}
  .press{grid-template-columns:1fr;gap:12px}
  .meetup{display:block}
@@ -397,7 +395,6 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
  .carousel .sectionhead{margin-bottom:13px}
  #gallery-title{max-width:195px}
  .turns{gap:5px}
- .turns output{font-size:12px}
  .mark{height:52px}
  .trade{font-size:12px}
  .identity{padding:15px 7px 12px}
@@ -558,6 +555,72 @@ main>section[id] .art{position:static;display:block;width:100%;height:auto;max-h
  .case-actions button{min-height:46px}
  #team .invitation .action{width:100%}
 }
+
+.routine li{padding-block:15px;gap:clamp(13px,1.65vw,19px)}
+.routine h3{font-size:clamp(17px,1.85vw,21px);line-height:1.2;font-weight:575;letter-spacing:-.032em}
+.routine p{margin-top:5px;font-size:15px;font-weight:450;line-height:1.35;letter-spacing:-.015em;color:var(--dim);text-wrap:pretty}
+@media(max-width:980px){
+ .routine p{font-size:14px}
+ .routine li{padding-block:13px}
+}
+@media(max-width:480px){
+ .routine li{align-items:flex-start;gap:11px}
+ .routine li:before{width:32px;height:32px}
+ .routine h3{padding-top:4px;text-wrap:balance}
+}
+
+/* Keep section links clear of the floating navigation. */
+html{--bar-top:14px;--bar-height:64px;scroll-padding-top:calc(var(--bar-top) + var(--bar-height) + 16px)}
+body{padding-top:var(--bar-top)}
+.site-header{
+ position:sticky;top:var(--bar-top);z-index:20;
+ min-height:var(--bar-height);padding:8px 9px 8px 24px;
+ border:1px solid #fff;border-radius:34px;background:#fff;
+ box-shadow:0 2px 6px #21183705,0 0 0 1px #21183706;
+ transition:background-color .24s,box-shadow .24s,border-color .24s
+}
+.site-header nav{background:transparent;padding:0}
+.site-header .action{min-height:44px;padding-block:12px;white-space:nowrap}
+.site-header.is-scrolled{
+ background:rgb(255 255 255 / 94%);border-color:#ffffffb8;
+ box-shadow:0 6px 24px #29195714,0 1px 5px #29195709
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .site-header.is-scrolled{
+  background:rgb(255 255 255 / 74%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+  backdrop-filter:blur(18px) saturate(145%)
+ }
+}
+.nav-toggle{display:none}
+@media(max-width:800px){
+ html{--bar-top:10px;--bar-height:58px}
+ .site-header{padding:6px 7px 6px 17px;gap:8px;border-radius:29px}
+ .site-header.is-ready{flex-wrap:nowrap}
+ .site-header .action{margin-left:auto;font-size:13px;padding:11px 15px;gap:8px;min-height:42px}
+ .site-header.is-ready .nav-toggle{
+  display:grid;place-content:center;gap:5px;order:3;flex:none;
+  background:#eee9ff;color:#5235d3;border-radius:50%;width:42px;height:42px
+ }
+ .nav-toggle:before,.nav-toggle:after{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
+ .nav-toggle[aria-expanded=true]:before{transform:translateY(3.5px) rotate(45deg)}
+ .nav-toggle[aria-expanded=true]:after{transform:translateY(-3.5px) rotate(-45deg)}
+ .site-header.is-ready nav{
+  position:absolute;top:calc(100% + 8px);left:0;right:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+  padding:8px;border-radius:24px;background:#fff;box-shadow:0 8px 28px #2919571c
+ }
+ .site-header.is-ready .nav-toggle[aria-expanded=false]+nav{display:none}
+ .site-header.is-ready nav a{padding:13px 4px;font-size:14px}
+}
+@media(max-width:385px){
+ .site-header{padding-left:12px;gap:5px}
+ .site-header .action{padding:10px 12px;font-size:12px}
+ .site-header .action svg{display:none}
+ .site-header .logo{font-size:15px;gap:3px}
+ .site-header .logo svg{width:44px}
+}
+@media(prefers-reduced-motion:reduce){.site-header{transition:none}}
 
 /* В каждой карточке — логотип клиента или площадки и две метрики */
 .result-card{--accent:#24202e;--muted:#524e5a;--edge:#221f3128;position:relative;display:flex;flex-direction:column;min-width:0;padding:21px 25px 20px;border-radius:var(--radius);background:white;color:var(--accent)}
