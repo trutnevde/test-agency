@@ -1,36 +1,14 @@
-function managementFee(budget){
- if(budget<100000)return null
- if(budget<500000)return Math.max(26840,Math.round(budget*.08))
- return 40000+Math.round((budget-500000)*.06)
-}
 const $=s=>document.querySelector(s)
-const number=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})
-const rub=n=>number(n)+' ₽'
-const range=$('#calc-range')
 const dialog=$('#lead')
-function updatePrice(){
- const budget=range.valueAsNumber
- const fee=managementFee(budget)
- $('#calc-budget').textContent=rub(budget)
- range.style.setProperty('--pct',(budget-range.min)/(range.max-range.min)*100+'%')
- range.setAttribute('aria-valuetext',rub(budget)+' в месяц')
- $('#calc-result').textContent=fee===null?'Индивидуально':rub(fee)
- $('#calc-result').classList.toggle('individual',fee===null)
- $('#calc-unit').hidden=fee===null
- $('#calc-note').hidden=fee!==null
-}
-range.addEventListener('input',updatePrice)
-updatePrice()
 const need=$('#need')
 function explain(){
  const tips={
   audit:'Выберем цель для вашей рекламы и обсудим, сколько можно платить за обращение.',
   free:'За два рабочих дня проверим кампании и подготовим рекомендации.',
   launch:'Обсудим задачу, регионы и план запуска.',
-  plan:'В заявку добавим выбранный бюджет и стоимость ведения.',
+  plan:'Обсудим задачи и предложим условия ведения рекламы.',
   personal:'Уточним ваши задачи и подготовим персональное предложение.'
  }
- if(managementFee(range.valueAsNumber)===null)tips.plan='В заявку добавим ваш бюджет. Стоимость ведения обсудим индивидуально.'
  $('#info').textContent=tips[need.value]
 }
 need.onchange=explain
@@ -54,11 +32,6 @@ $('#request').onsubmit=e=>{
  const region=$('#region').value.trim(),subject=$('#subject').value.trim()
  if(!subject){$('#subject').value='';$('#subject').reportValidity();return}
  const draft=['Здравствуйте, Ксения! '+topic,'Проект — '+subject,region?'Регион — '+region:'',$('#comment').value.trim(),extra]
- if(['plan','personal'].includes(need.value)){
-  const budget=range.valueAsNumber,fee=managementFee(budget)
-  draft.push('Бюджет на месяц с НДС — '+rub(budget))
-  if(need.value==='plan')draft.push(fee===null?'Нужен индивидуальный расчёт.':'Ведение рекламы — '+rub(fee)+' в месяц')
- }
  window.open('https://t.me/iig_kmitrofanova?text='+encodeURIComponent(draft.filter(Boolean).join('\n')),'_blank','noopener,noreferrer')
 }
 
@@ -67,7 +40,7 @@ let extra=''
 const questions={
  live:[
  ['Формы и звонки с рекламы попадают в отчёт?', 'Учёт обращений','Отправьте тестовую заявку и позвоните с рекламной страницы. Проверьте в Метрике и CRM, что видны оба обращения и источник каждого.','Сверьте число обращений в отчёте с CRM за неделю. Исключите повторные звонки и спам.'],
- ['Вы знаете, сколько можете платить за заявку?', 'Цена заявки','Умножьте доход с продажи после переменных затрат на долю заявок, которые покупают. Затем учтите комиссию агентства в калькуляторе.','Пересчитайте предельную цену заявки отдельно по товарам с разной маржой.'],
+ ['Вы знаете, сколько можете платить за заявку?', 'Цена заявки','Умножьте доход с продажи после переменных затрат на долю заявок, которые покупают. Учтите и расходы на ведение рекламы.','Пересчитайте предельную цену заявки отдельно по товарам с разной маржой.'],
  ['За последний месяц вы проверяли, по каким фразам приходят люди?', 'Поисковые запросы','Откройте отчёт по запросам в Директе. Найдите фразы с расходом без целевых обращений. Исключите заведомо неподходящие запросы.','Сравните долю целевых обращений по брендовым и общим запросам.'],
  ['Объявление ведёт на страницу именно того товара или услуги, о которых в нём говорится?', 'Страница перехода','Откройте самые дорогие объявления с телефона. Проверьте, легко ли найти обещанное предложение, цену и способ связи.','Проверьте конверсию страниц на мобильных устройствах отдельно от компьютеров.'],
  ['В отчёте видно, какие заявки отдел продаж считает целевыми?', 'Качество заявок','Договоритесь с отделом продаж о признаках целевого обращения. Проставьте статусы в CRM и сравните стоимость целевой заявки по каналам.','Проверьте причины отказов в CRM и прослушайте несколько звонков по самым затратным кампаниям.'],
