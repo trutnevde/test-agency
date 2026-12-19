@@ -15,7 +15,7 @@
 <a class="logo" href="#home" aria-label="IIG Agency"><svg viewBox="0 0 100 48" fill="currentColor"><path d="M0 1h16v46H0zm20 0h16v46H20zM95 17H77C74 9 57 10 57 24c0 15 19 15 21 6H68V20h28v27H85l-1-5C71 55 39 47 39 24 39-5 89-9 95 17"/></svg>agency</a>
 
 <nav aria-label="Разделы"><a href="#approach">Как работаем</a><a href="#cases">Кейсы</a><a href="#clients">Клиенты</a><a href="#expertise">Публикации</a></nav>
-<button class="action" data-brief="audit">Обсудить проект <svg aria-hidden="true"><use href="#out"/></svg></button>
+<button type="button" class="action" data-brief="audit" aria-haspopup="dialog">Отправить заявку <svg aria-hidden="true"><use href="#out"/></svg></button>
 </header>
 <main>
 <section aria-labelledby="headline">
@@ -237,7 +237,10 @@
     <h3><strong>22 оплаты</strong>заказов на натуральный камень</h3>
     <p><span>За оплату</span><b>7 291 ₽</b></p>
    </article></div>
- <button type="button" class="show-more" aria-expanded="false" aria-controls="outcomes"><span>Показать все 8 кейсов</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+ <div class="case-actions">
+  <button type="button" class="show-more" aria-expanded="false" aria-controls="outcomes"><span>Показать все 8 кейсов</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+  <button type="button" class="action" data-brief="plan" aria-haspopup="dialog">Отправить заявку <svg aria-hidden="true"><use href="#out"/></svg></button>
+ </div>
  </section>
 <section id="clients" class="carousel" aria-labelledby="client-title">
  <div class="client-head">
@@ -348,7 +351,10 @@
  </div></div>
  <div class="assurance">
  <div><h3>Гарантия прозрачности</h3><p>Договор и закрывающие документы. Расходы и заявки онлайн в ваших кабинетах. Без наценок на клики.</p></div>
- <button class="action" data-brief="free">Бесплатный аудит за 2 рабочих дня <svg aria-hidden="true"><use href="#out"/></svg></button>
+ <div class="audit-invite">
+   <button type="button" class="action" data-brief="free" aria-haspopup="dialog" aria-describedby="audit-time">Отправить заявку <svg aria-hidden="true"><use href="#out"/></svg></button>
+   <span id="audit-time">Бесплатный аудит за 2 рабочих дня</span>
+ </div>
  </div></section>
 <section id="expertise" aria-labelledby="press-title">
  <div class="sectionhead"><h2 id="press-title">Публикации и выступления</h2></div>
@@ -400,7 +406,7 @@
 <path d="M107 98l25-28 33 51-26-42Z" fill="#a896e5"/>
 <path d="M132 70l98-55-62 106Z" fill="#eee7ff"/>
 <path d="M122 61l96-41M108 45l66-19M146 77l21 32 21-37" stroke-width=".8"/>
-</svg><div><h3>Кого хотите привлечь?</h3></div><button class="action" data-brief="audit">Обсудить проект <svg aria-hidden="true"><use href="#out"/></svg></button></div>
+</svg><div><h3>Кого хотите привлечь?</h3></div><button type="button" class="action" data-brief="audit" aria-haspopup="dialog">Отправить заявку <svg aria-hidden="true"><use href="#out"/></svg></button></div>
 </section>
 </main>
 <footer><span>IIG agency</span><button data-brief="launch">Запустить рекламу <svg aria-hidden="true"><use href="#out"/></svg></button><a href="#home">Наверх ↑</a></footer>
