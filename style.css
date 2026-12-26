@@ -736,3 +736,95 @@ body{padding-top:var(--bar-top)}
  .footer-map>div{font-size:14px}
  .imprint{font-size:12px;flex-wrap:wrap;gap:10px;margin-top:20px}
 }
+
+/* Один фон на раздел. Внешние поля сохраняют ширину контента на широких экранах. */
+:root{
+ --panel-gap:18px;
+ --panel-pad:clamp(24px,3.8vw,42px);
+ --panel-round:40px;
+ --mist:#f3f2f8;
+ --lilac:#ebe6ff;
+ --sand:#f3f0e9
+}
+body{width:min(1114px,95%);background:#fff}
+.site-header{margin-bottom:var(--panel-gap);box-shadow:0 2px 12px #29195709,0 0 0 1px #2919570f}
+main>section{
+ padding:var(--panel-pad);
+ background:var(--mist);
+ border-radius:var(--panel-round)
+}
+main>section+section,#contacts{margin-top:var(--panel-gap)}
+#contacts{border-radius:var(--panel-round)}
+.masthead{
+ background:linear-gradient(112deg,#f1edff 5%,#e7e0ff 62%,#dcd3ff);
+ padding-block:0
+}
+.opening{padding-block:32px}
+.studio-art .orbits>circle:first-of-type{fill:#d1c5ff}
+.masthead .figures{border-top-color:#55448630;border-bottom:0}
+.masthead .figures>div+div{border-color:#55448630}
+.masthead .figures>div,.pitch p{color:#4b4362}
+#services,#why{background:var(--sand)}
+.service-list details{border-color:#49412a28}
+.service-list .check{color:#555063}
+#cases{background:#f0effa}
+#clients,#team{background:var(--lilac)}
+#clients .client-head{background:transparent;padding:0}
+#clients .cards{right:7%;bottom:3%;width:53%}
+#clients .identity,.result-card,.performance,.technology,.meetup{border-radius:24px}
+#approach .technology{background:#fff}
+#why .charter{background:transparent;padding:0}
+#why .assurance{padding-top:26px;margin-inline:0;border-top:1px solid #49412a28}
+#expertise .stories{background:transparent;padding:0}
+#expertise .stories i{background:white}
+#expertise .stories a:hover i{background:var(--purple)}
+#expertise .press{gap:clamp(28px,4vw,48px)}
+@media(min-width:801px) and (max-width:980px){
+ :root{--panel-pad:24px;--panel-round:32px}
+ .pitch h1{font-size:6.7vw}
+ .masthead .figures b{font-size:34px}
+ #clients .cards{width:125px;height:85px}
+ .case-actions button{font-size:14px}
+}
+@media(max-width:800px){
+ :root{--panel-gap:12px;--panel-pad:clamp(17px,5vw,28px);--panel-round:29px}
+ body{width:min(94%,610px)}
+ .masthead .figures{padding-inline:0}
+ .opening{padding:27px 0 16px}
+ .pitch h1{font-size:clamp(40px,12.25vw,68px)}
+ .studio-art{width:min(90%,320px)}
+ #services .service-lead{margin-bottom:12px}
+ #clients .cards{width:100%;height:auto}
+ #clients .identity,.result-card,.performance,.technology,.meetup{border-radius:20px}
+ #why .assurance{padding-top:20px;margin-top:20px}
+ #expertise .press{gap:10px}
+ #expertise .stories a:last-child{padding-bottom:7px}
+ #expertise .stories a:last-child i{top:calc(50% - 12px)}
+}
+@media(max-width:460px){
+ #cases .case-actions{grid-template-columns:1fr}
+ .start-links{gap:14px}
+ .start-links .action{padding-inline:15px;gap:8px}
+ .masthead .figures b{font-size:clamp(25px,7.8vw,35px)}
+ .masthead .figures{gap:18px 9px}
+ #clients .client-head{gap:5px}
+ #clients h2{font-size:clamp(22px,6.6vw,27px)}
+ .sectionhead h2{font-size:clamp(25px,6.95vw,30px)}
+ #team .people a{font-size:clamp(10px,2.95vw,12px)}
+}
+@media(max-width:365px){
+ :root{--panel-pad:15px;--panel-round:24px}
+ #team h2{font-size:22px}
+ #team .under{font-size:12px}
+ .service-list summary{font-size:19px;gap:7px}
+ .story.performance{padding:16px}
+ .technology{padding:16px}
+}
+@media(max-width:374px){
+ .start-links{gap:11px}
+ .start-links .action{padding-inline:12px;font-size:13px}
+ .start-links a{font-size:13px;gap:3px}
+}
+@media(max-width:342px){
+ .start-links .action svg{display:none}
+}
